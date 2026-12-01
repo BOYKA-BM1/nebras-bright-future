@@ -18,12 +18,12 @@ import { Route as AuthenticatedAccountTypeRouteImport } from './routes/_authenti
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAiRouteImport } from './routes/_authenticated/ai'
 import { Route as AuthenticatedAssignmentsRouteImport } from './routes/_authenticated/assignments'
-import { Route as AuthenticatedExamsRouteImport } from './routes/_authenticated/exams'
 import { Route as AuthenticatedBookmarksRouteImport } from './routes/_authenticated/bookmarks'
 import { Route as AuthenticatedCalendarRouteImport } from './routes/_authenticated/calendar'
 import { Route as AuthenticatedCertificatesRouteImport } from './routes/_authenticated/certificates'
 import { Route as AuthenticatedCommunityRouteImport } from './routes/_authenticated/community'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedExamsRouteImport } from './routes/_authenticated/exams'
 import { Route as AuthenticatedLeaderboardRouteImport } from './routes/_authenticated/leaderboard'
 import { Route as AuthenticatedLecturesRouteImport } from './routes/_authenticated/lectures'
 import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated/notes'
@@ -34,11 +34,7 @@ import { Route as AuthenticatedParentLinkRouteImport } from './routes/_authentic
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedPsychRouteImport } from './routes/_authenticated/psych'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
-import { Route as AuthenticatedTeacherHomeworkRouteImport } from './routes/_authenticated/teacher.homework'
-import { Route as AuthenticatedTeacherExamsRouteImport } from './routes/_authenticated/teacher.exams'
-import { Route as AuthenticatedTeacherAnalyticsRouteImport } from './routes/_authenticated/teacher.analytics'
 import { Route as AuthenticatedTeacherRouteImport } from './routes/_authenticated/teacher'
-import { Route as AuthenticatedTeacherIndexRouteImport } from './routes/_authenticated/teacher.index'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesCourseIdRouteImport } from './routes/courses.$courseId'
@@ -70,6 +66,10 @@ import { Route as AuthenticatedStaffMontageRouteImport } from './routes/_authent
 import { Route as AuthenticatedStaffPhotographerRouteImport } from './routes/_authenticated/staff.photographer'
 import { Route as AuthenticatedStaffStudentsRouteImport } from './routes/_authenticated/staff.students'
 import { Route as AuthenticatedStaffSupportRouteImport } from './routes/_authenticated/staff.support'
+import { Route as AuthenticatedTeacherIndexRouteImport } from './routes/_authenticated/teacher.index'
+import { Route as AuthenticatedTeacherAnalyticsRouteImport } from './routes/_authenticated/teacher.analytics'
+import { Route as AuthenticatedTeacherExamsRouteImport } from './routes/_authenticated/teacher.exams'
+import { Route as AuthenticatedTeacherHomeworkRouteImport } from './routes/_authenticated/teacher.homework'
 import { Route as AuthenticatedManageCourseIdAnalyticsRouteImport } from './routes/_authenticated/manage.$courseId.analytics'
 import { Route as AuthenticatedManageCourseIdAssignmentsRouteImport } from './routes/_authenticated/manage.$courseId.assignments'
 
@@ -113,13 +113,6 @@ const AuthenticatedAiRoute = AuthenticatedAiRouteImport.update({
   path: '/ai',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedExamsRoute =
-  AuthenticatedExamsRouteImport.update({
-    id: '/exams',
-    path: '/exams',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
-
 const AuthenticatedAssignmentsRoute =
   AuthenticatedAssignmentsRouteImport.update({
     id: '/assignments',
@@ -150,6 +143,11 @@ const AuthenticatedCommunityRoute = AuthenticatedCommunityRouteImport.update({
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedExamsRoute = AuthenticatedExamsRouteImport.update({
+  id: '/exams',
+  path: '/exams',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedLeaderboardRoute =
@@ -204,28 +202,6 @@ const AuthenticatedStaffRoute = AuthenticatedStaffRouteImport.update({
   path: '/staff',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-
-const AuthenticatedTeacherHomeworkRoute = AuthenticatedTeacherHomeworkRouteImport.update({
-  id: '/homework',
-  path: '/homework',
-  getParentRoute: () => AuthenticatedTeacherRoute,
-} as any)
-const AuthenticatedTeacherIndexRoute = AuthenticatedTeacherIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AuthenticatedTeacherRoute,
-} as any)
-const AuthenticatedTeacherExamsRoute = AuthenticatedTeacherExamsRouteImport.update({
-  id: '/exams',
-  path: '/exams',
-  getParentRoute: () => AuthenticatedTeacherRoute,
-} as any)
-const AuthenticatedTeacherAnalyticsRoute = AuthenticatedTeacherAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
-  getParentRoute: () => AuthenticatedTeacherRoute,
-} as any)
-
 const AuthenticatedTeacherRoute = AuthenticatedTeacherRouteImport.update({
   id: '/teacher',
   path: '/teacher',
@@ -407,6 +383,30 @@ const AuthenticatedStaffSupportRoute =
     path: '/support',
     getParentRoute: () => AuthenticatedStaffRoute,
   } as any)
+const AuthenticatedTeacherIndexRoute =
+  AuthenticatedTeacherIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedTeacherRoute,
+  } as any)
+const AuthenticatedTeacherAnalyticsRoute =
+  AuthenticatedTeacherAnalyticsRouteImport.update({
+    id: '/analytics',
+    path: '/analytics',
+    getParentRoute: () => AuthenticatedTeacherRoute,
+  } as any)
+const AuthenticatedTeacherExamsRoute =
+  AuthenticatedTeacherExamsRouteImport.update({
+    id: '/exams',
+    path: '/exams',
+    getParentRoute: () => AuthenticatedTeacherRoute,
+  } as any)
+const AuthenticatedTeacherHomeworkRoute =
+  AuthenticatedTeacherHomeworkRouteImport.update({
+    id: '/homework',
+    path: '/homework',
+    getParentRoute: () => AuthenticatedTeacherRoute,
+  } as any)
 const AuthenticatedManageCourseIdAnalyticsRoute =
   AuthenticatedManageCourseIdAnalyticsRouteImport.update({
     id: '/analytics',
@@ -429,12 +429,12 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/ai': typeof AuthenticatedAiRouteWithChildren
   '/assignments': typeof AuthenticatedAssignmentsRoute
-  '/exams': typeof AuthenticatedExamsRoute
   '/bookmarks': typeof AuthenticatedBookmarksRoute
   '/calendar': typeof AuthenticatedCalendarRoute
   '/certificates': typeof AuthenticatedCertificatesRoute
   '/community': typeof AuthenticatedCommunityRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/exams': typeof AuthenticatedExamsRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/lectures': typeof AuthenticatedLecturesRoute
   '/notes': typeof AuthenticatedNotesRoute
@@ -445,10 +445,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof AuthenticatedProfileRoute
   '/psych': typeof AuthenticatedPsychRoute
   '/staff': typeof AuthenticatedStaffRouteWithChildren
-  '/teacher': typeof AuthenticatedTeacherRoute
-  '/teacher/analytics': typeof AuthenticatedTeacherAnalyticsRoute
-  '/teacher/exams': typeof AuthenticatedTeacherExamsRoute
-  '/teacher/homework': typeof AuthenticatedTeacherHomeworkRoute
+  '/teacher': typeof AuthenticatedTeacherRouteWithChildren
   '/api/tts': typeof ApiTtsRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/stages/$level': typeof StagesLevelRoute
@@ -477,9 +474,13 @@ export interface FileRoutesByFullPath {
   '/staff/photographer': typeof AuthenticatedStaffPhotographerRoute
   '/staff/students': typeof AuthenticatedStaffStudentsRoute
   '/staff/support': typeof AuthenticatedStaffSupportRoute
+  '/teacher/analytics': typeof AuthenticatedTeacherAnalyticsRoute
+  '/teacher/exams': typeof AuthenticatedTeacherExamsRoute
+  '/teacher/homework': typeof AuthenticatedTeacherHomeworkRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/ai/': typeof AuthenticatedAiIndexRoute
   '/staff/': typeof AuthenticatedStaffIndexRoute
+  '/teacher/': typeof AuthenticatedTeacherIndexRoute
   '/manage/$courseId/analytics': typeof AuthenticatedManageCourseIdAnalyticsRoute
   '/manage/$courseId/assignments': typeof AuthenticatedManageCourseIdAssignmentsRoute
 }
@@ -490,12 +491,12 @@ export interface FileRoutesByTo {
   '/support': typeof SupportRoute
   '/account-type': typeof AuthenticatedAccountTypeRoute
   '/assignments': typeof AuthenticatedAssignmentsRoute
-  '/exams': typeof AuthenticatedExamsRoute
   '/bookmarks': typeof AuthenticatedBookmarksRoute
   '/calendar': typeof AuthenticatedCalendarRoute
   '/certificates': typeof AuthenticatedCertificatesRoute
   '/community': typeof AuthenticatedCommunityRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/exams': typeof AuthenticatedExamsRoute
   '/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/lectures': typeof AuthenticatedLecturesRoute
   '/notes': typeof AuthenticatedNotesRoute
@@ -505,10 +506,6 @@ export interface FileRoutesByTo {
   '/parent-link': typeof AuthenticatedParentLinkRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/psych': typeof AuthenticatedPsychRoute
-  '/teacher': typeof AuthenticatedTeacherRoute
-  '/teacher/analytics': typeof AuthenticatedTeacherAnalyticsRoute
-  '/teacher/exams': typeof AuthenticatedTeacherExamsRoute
-  '/teacher/homework': typeof AuthenticatedTeacherHomeworkRoute
   '/api/tts': typeof ApiTtsRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/stages/$level': typeof StagesLevelRoute
@@ -537,9 +534,13 @@ export interface FileRoutesByTo {
   '/staff/photographer': typeof AuthenticatedStaffPhotographerRoute
   '/staff/students': typeof AuthenticatedStaffStudentsRoute
   '/staff/support': typeof AuthenticatedStaffSupportRoute
+  '/teacher/analytics': typeof AuthenticatedTeacherAnalyticsRoute
+  '/teacher/exams': typeof AuthenticatedTeacherExamsRoute
+  '/teacher/homework': typeof AuthenticatedTeacherHomeworkRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/ai': typeof AuthenticatedAiIndexRoute
   '/staff': typeof AuthenticatedStaffIndexRoute
+  '/teacher': typeof AuthenticatedTeacherIndexRoute
   '/manage/$courseId/analytics': typeof AuthenticatedManageCourseIdAnalyticsRoute
   '/manage/$courseId/assignments': typeof AuthenticatedManageCourseIdAssignmentsRoute
 }
@@ -559,6 +560,7 @@ export interface FileRoutesById {
   '/_authenticated/certificates': typeof AuthenticatedCertificatesRoute
   '/_authenticated/community': typeof AuthenticatedCommunityRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/exams': typeof AuthenticatedExamsRoute
   '/_authenticated/leaderboard': typeof AuthenticatedLeaderboardRoute
   '/_authenticated/lectures': typeof AuthenticatedLecturesRoute
   '/_authenticated/notes': typeof AuthenticatedNotesRoute
@@ -569,7 +571,7 @@ export interface FileRoutesById {
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/psych': typeof AuthenticatedPsychRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRouteWithChildren
-  '/_authenticated/teacher': typeof AuthenticatedTeacherRoute
+  '/_authenticated/teacher': typeof AuthenticatedTeacherRouteWithChildren
   '/api/tts': typeof ApiTtsRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/stages/$level': typeof StagesLevelRoute
@@ -598,9 +600,13 @@ export interface FileRoutesById {
   '/_authenticated/staff/photographer': typeof AuthenticatedStaffPhotographerRoute
   '/_authenticated/staff/students': typeof AuthenticatedStaffStudentsRoute
   '/_authenticated/staff/support': typeof AuthenticatedStaffSupportRoute
+  '/_authenticated/teacher/analytics': typeof AuthenticatedTeacherAnalyticsRoute
+  '/_authenticated/teacher/exams': typeof AuthenticatedTeacherExamsRoute
+  '/_authenticated/teacher/homework': typeof AuthenticatedTeacherHomeworkRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/ai/': typeof AuthenticatedAiIndexRoute
   '/_authenticated/staff/': typeof AuthenticatedStaffIndexRoute
+  '/_authenticated/teacher/': typeof AuthenticatedTeacherIndexRoute
   '/_authenticated/manage/$courseId/analytics': typeof AuthenticatedManageCourseIdAnalyticsRoute
   '/_authenticated/manage/$courseId/assignments': typeof AuthenticatedManageCourseIdAssignmentsRoute
 }
@@ -620,6 +626,7 @@ export interface FileRouteTypes {
     | '/certificates'
     | '/community'
     | '/dashboard'
+    | '/exams'
     | '/leaderboard'
     | '/lectures'
     | '/notes'
@@ -659,9 +666,13 @@ export interface FileRouteTypes {
     | '/staff/photographer'
     | '/staff/students'
     | '/staff/support'
+    | '/teacher/analytics'
+    | '/teacher/exams'
+    | '/teacher/homework'
     | '/admin/'
     | '/ai/'
     | '/staff/'
+    | '/teacher/'
     | '/manage/$courseId/analytics'
     | '/manage/$courseId/assignments'
   fileRoutesByTo: FileRoutesByTo
@@ -677,6 +688,7 @@ export interface FileRouteTypes {
     | '/certificates'
     | '/community'
     | '/dashboard'
+    | '/exams'
     | '/leaderboard'
     | '/lectures'
     | '/notes'
@@ -686,7 +698,6 @@ export interface FileRouteTypes {
     | '/parent-link'
     | '/profile'
     | '/psych'
-    | '/teacher'
     | '/api/tts'
     | '/courses/$courseId'
     | '/stages/$level'
@@ -715,9 +726,13 @@ export interface FileRouteTypes {
     | '/staff/photographer'
     | '/staff/students'
     | '/staff/support'
+    | '/teacher/analytics'
+    | '/teacher/exams'
+    | '/teacher/homework'
     | '/admin'
     | '/ai'
     | '/staff'
+    | '/teacher'
     | '/manage/$courseId/analytics'
     | '/manage/$courseId/assignments'
   id:
@@ -736,6 +751,7 @@ export interface FileRouteTypes {
     | '/_authenticated/certificates'
     | '/_authenticated/community'
     | '/_authenticated/dashboard'
+    | '/_authenticated/exams'
     | '/_authenticated/leaderboard'
     | '/_authenticated/lectures'
     | '/_authenticated/notes'
@@ -775,9 +791,13 @@ export interface FileRouteTypes {
     | '/_authenticated/staff/photographer'
     | '/_authenticated/staff/students'
     | '/_authenticated/staff/support'
+    | '/_authenticated/teacher/analytics'
+    | '/_authenticated/teacher/exams'
+    | '/_authenticated/teacher/homework'
     | '/_authenticated/admin/'
     | '/_authenticated/ai/'
     | '/_authenticated/staff/'
+    | '/_authenticated/teacher/'
     | '/_authenticated/manage/$courseId/analytics'
     | '/_authenticated/manage/$courseId/assignments'
   fileRoutesById: FileRoutesById
@@ -854,13 +874,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAiRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/exams': {
-      id: '/_authenticated/exams'
-      path: '/exams'
-      fullPath: '/exams'
-      preLoaderRoute: typeof AuthenticatedExamsRouteImport
-      parentRoute: typeof AuthenticatedRoute
-    } as any,
     '/_authenticated/assignments': {
       id: '/_authenticated/assignments'
       path: '/assignments'
@@ -901,6 +914,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/exams': {
+      id: '/_authenticated/exams'
+      path: '/exams'
+      fullPath: '/exams'
+      preLoaderRoute: typeof AuthenticatedExamsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/leaderboard': {
@@ -1197,6 +1217,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedStaffSupportRouteImport
       parentRoute: typeof AuthenticatedStaffRoute
     }
+    '/_authenticated/teacher/': {
+      id: '/_authenticated/teacher/'
+      path: '/'
+      fullPath: '/teacher/'
+      preLoaderRoute: typeof AuthenticatedTeacherIndexRouteImport
+      parentRoute: typeof AuthenticatedTeacherRoute
+    }
+    '/_authenticated/teacher/analytics': {
+      id: '/_authenticated/teacher/analytics'
+      path: '/analytics'
+      fullPath: '/teacher/analytics'
+      preLoaderRoute: typeof AuthenticatedTeacherAnalyticsRouteImport
+      parentRoute: typeof AuthenticatedTeacherRoute
+    }
+    '/_authenticated/teacher/exams': {
+      id: '/_authenticated/teacher/exams'
+      path: '/exams'
+      fullPath: '/teacher/exams'
+      preLoaderRoute: typeof AuthenticatedTeacherExamsRouteImport
+      parentRoute: typeof AuthenticatedTeacherRoute
+    }
+    '/_authenticated/teacher/homework': {
+      id: '/_authenticated/teacher/homework'
+      path: '/homework'
+      fullPath: '/teacher/homework'
+      preLoaderRoute: typeof AuthenticatedTeacherHomeworkRouteImport
+      parentRoute: typeof AuthenticatedTeacherRoute
+    }
     '/_authenticated/manage/$courseId/analytics': {
       id: '/_authenticated/manage/$courseId/analytics'
       path: '/analytics'
@@ -1286,6 +1334,23 @@ const AuthenticatedStaffRouteChildren: AuthenticatedStaffRouteChildren = {
 const AuthenticatedStaffRouteWithChildren =
   AuthenticatedStaffRoute._addFileChildren(AuthenticatedStaffRouteChildren)
 
+interface AuthenticatedTeacherRouteChildren {
+  AuthenticatedTeacherAnalyticsRoute: typeof AuthenticatedTeacherAnalyticsRoute
+  AuthenticatedTeacherExamsRoute: typeof AuthenticatedTeacherExamsRoute
+  AuthenticatedTeacherHomeworkRoute: typeof AuthenticatedTeacherHomeworkRoute
+  AuthenticatedTeacherIndexRoute: typeof AuthenticatedTeacherIndexRoute
+}
+
+const AuthenticatedTeacherRouteChildren: AuthenticatedTeacherRouteChildren = {
+  AuthenticatedTeacherAnalyticsRoute: AuthenticatedTeacherAnalyticsRoute,
+  AuthenticatedTeacherExamsRoute: AuthenticatedTeacherExamsRoute,
+  AuthenticatedTeacherHomeworkRoute: AuthenticatedTeacherHomeworkRoute,
+  AuthenticatedTeacherIndexRoute: AuthenticatedTeacherIndexRoute,
+}
+
+const AuthenticatedTeacherRouteWithChildren =
+  AuthenticatedTeacherRoute._addFileChildren(AuthenticatedTeacherRouteChildren)
+
 interface AuthenticatedManageCourseIdRouteChildren {
   AuthenticatedManageCourseIdAnalyticsRoute: typeof AuthenticatedManageCourseIdAnalyticsRoute
   AuthenticatedManageCourseIdAssignmentsRoute: typeof AuthenticatedManageCourseIdAssignmentsRoute
@@ -1309,12 +1374,12 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedAiRoute: typeof AuthenticatedAiRouteWithChildren
   AuthenticatedAssignmentsRoute: typeof AuthenticatedAssignmentsRoute
-  AuthenticatedExamsRoute: typeof AuthenticatedExamsRoute
   AuthenticatedBookmarksRoute: typeof AuthenticatedBookmarksRoute
   AuthenticatedCalendarRoute: typeof AuthenticatedCalendarRoute
   AuthenticatedCertificatesRoute: typeof AuthenticatedCertificatesRoute
   AuthenticatedCommunityRoute: typeof AuthenticatedCommunityRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedExamsRoute: typeof AuthenticatedExamsRoute
   AuthenticatedLeaderboardRoute: typeof AuthenticatedLeaderboardRoute
   AuthenticatedLecturesRoute: typeof AuthenticatedLecturesRoute
   AuthenticatedNotesRoute: typeof AuthenticatedNotesRoute
@@ -1325,42 +1390,23 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedPsychRoute: typeof AuthenticatedPsychRoute
   AuthenticatedStaffRoute: typeof AuthenticatedStaffRouteWithChildren
-  AuthenticatedTeacherRoute: typeof AuthenticatedTeacherRoute
+  AuthenticatedTeacherRoute: typeof AuthenticatedTeacherRouteWithChildren
   AuthenticatedLearnCourseIdRoute: typeof AuthenticatedLearnCourseIdRoute
   AuthenticatedManageCourseIdRoute: typeof AuthenticatedManageCourseIdRouteWithChildren
   AuthenticatedSettingsNotificationsRoute: typeof AuthenticatedSettingsNotificationsRoute
 }
-
-
-interface AuthenticatedTeacherRouteChildren {
-  AuthenticatedTeacherIndexRoute: typeof AuthenticatedTeacherIndexRoute
-  AuthenticatedTeacherHomeworkRoute: typeof AuthenticatedTeacherHomeworkRoute
-  AuthenticatedTeacherExamsRoute: typeof AuthenticatedTeacherExamsRoute
-  AuthenticatedTeacherAnalyticsRoute: typeof AuthenticatedTeacherAnalyticsRoute
-}
-
-const AuthenticatedTeacherRouteChildren: AuthenticatedTeacherRouteChildren = {
-  AuthenticatedTeacherIndexRoute: AuthenticatedTeacherIndexRoute,
-  AuthenticatedTeacherHomeworkRoute: AuthenticatedTeacherHomeworkRoute,
-  AuthenticatedTeacherExamsRoute: AuthenticatedTeacherExamsRoute,
-  AuthenticatedTeacherAnalyticsRoute: AuthenticatedTeacherAnalyticsRoute,
-}
-
-const AuthenticatedTeacherRouteWithChildren = AuthenticatedTeacherRoute._addFileChildren(
-  AuthenticatedTeacherRouteChildren,
-)
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountTypeRoute: AuthenticatedAccountTypeRoute,
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedAiRoute: AuthenticatedAiRouteWithChildren,
   AuthenticatedAssignmentsRoute: AuthenticatedAssignmentsRoute,
-  AuthenticatedExamsRoute: AuthenticatedExamsRoute,
   AuthenticatedBookmarksRoute: AuthenticatedBookmarksRoute,
   AuthenticatedCalendarRoute: AuthenticatedCalendarRoute,
   AuthenticatedCertificatesRoute: AuthenticatedCertificatesRoute,
   AuthenticatedCommunityRoute: AuthenticatedCommunityRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedExamsRoute: AuthenticatedExamsRoute,
   AuthenticatedLeaderboardRoute: AuthenticatedLeaderboardRoute,
   AuthenticatedLecturesRoute: AuthenticatedLecturesRoute,
   AuthenticatedNotesRoute: AuthenticatedNotesRoute,
@@ -1372,9 +1418,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPsychRoute: AuthenticatedPsychRoute,
   AuthenticatedStaffRoute: AuthenticatedStaffRouteWithChildren,
   AuthenticatedTeacherRoute: AuthenticatedTeacherRouteWithChildren,
-  AuthenticatedTeacherHomeworkRoute: AuthenticatedTeacherHomeworkRoute,
-  AuthenticatedTeacherExamsRoute: AuthenticatedTeacherExamsRoute,
-  AuthenticatedTeacherAnalyticsRoute: AuthenticatedTeacherAnalyticsRoute,
   AuthenticatedLearnCourseIdRoute: AuthenticatedLearnCourseIdRoute,
   AuthenticatedManageCourseIdRoute:
     AuthenticatedManageCourseIdRouteWithChildren,
