@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { writeAudit, getClientIp, getUserAgent } from "@/lib/security.server";
+import type { TablesInsert, TablesUpdate } from "@/integrations/supabase/types";
 
 async function assertAnyAdmin(userId: string) {
   const [{ data: full }, { data: secondary }] = await Promise.all([
@@ -213,7 +214,7 @@ export const adminCreateTeacher = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.record(z.string(), z.any()).parse(d))
   .handler(async ({ data, context }) => {
     await assertAnyAdmin(context.userId);
-    const payload = { ...data } as Record<string, unknown>;
+    const payload = { ...data } as TablesInsert<"teachers">;
     delete payload.id;
     const { data: row, error } = await supabaseAdmin
       .from("teachers")
@@ -239,7 +240,7 @@ export const adminUpdateTeacher = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertAnyAdmin(context.userId);
     const { id, ...rest } = data as { id: string } & Record<string, unknown>;
-    const { error } = await supabaseAdmin.from("teachers").update(rest).eq("id", id);
+    const { error } = await supabaseAdmin.from("teachers").update(rest as TablesUpdate<"teachers">).eq("id", id);
     if (error) throw new Error(error.message || "تعذّر تحديث المدرّس");
     await writeAudit({
       userId: context.userId,
@@ -256,7 +257,7 @@ export const adminCreateCourse = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => z.record(z.string(), z.any()).parse(d))
   .handler(async ({ data, context }) => {
     await assertAnyAdmin(context.userId);
-    const payload = { ...data } as Record<string, unknown>;
+    const payload = { ...data } as TablesInsert<"courses">;
     delete payload.id;
     const { data: row, error } = await supabaseAdmin
       .from("courses")
@@ -282,7 +283,7 @@ export const adminUpdateCourse = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await assertAnyAdmin(context.userId);
     const { id, ...rest } = data as { id: string } & Record<string, unknown>;
-    const { error } = await supabaseAdmin.from("courses").update(rest).eq("id", id);
+    const { error } = await supabaseAdmin.from("courses").update(rest as TablesUpdate<"courses">).eq("id", id);
     if (error) throw new Error(error.message || "تعذّر تحديث الدورة");
     await writeAudit({
       userId: context.userId,

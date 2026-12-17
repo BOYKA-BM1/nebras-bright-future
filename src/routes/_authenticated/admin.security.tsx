@@ -293,8 +293,8 @@ function ContentProtectionEventsPanel() {
       const { data, error, count } = await query;
       if (error) throw error;
       const rows = data ?? [];
-      const userIds = [...new Set(rows.map((r: any) => r.user_id).filter(Boolean))];
-      const courseIds = [...new Set(rows.map((r: any) => r.course_id).filter(Boolean))];
+      const userIds = [...new Set(rows.map((r: any) => r.user_id).filter(Boolean))] as string[];
+      const courseIds = [...new Set(rows.map((r: any) => r.course_id).filter(Boolean))] as string[];
       const names: Record<string, string> = {};
       const courses: Record<string, string> = {};
       if (userIds.length) {

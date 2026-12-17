@@ -227,7 +227,7 @@ function TeacherDashboard() {
           ) : (
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {myCourses.map((c) => {
-                const img = resolveImage(c.image_url) ?? resolveImage(c.teacherImage);
+                const img = resolveImage(c.image_url) ?? resolveImage((c as { teacherImage?: string | null }).teacherImage);
                 return (
                   <div key={c.id} className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
                     {img ? (
@@ -243,7 +243,7 @@ function TeacherDashboard() {
                       <div className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1">
                           <PlayCircle className="h-3.5 w-3.5 text-primary" />
-                          {c.lessons} درس
+                          {(c as { lessons?: number }).lessons ?? 0} درس
                         </span>
                         <span className={`rounded-full px-2 py-0.5 ${c.is_published ? "bg-primary/10 text-primary" : "bg-secondary"}`}>
                           {c.is_published ? "منشورة" : "مسودّة"}

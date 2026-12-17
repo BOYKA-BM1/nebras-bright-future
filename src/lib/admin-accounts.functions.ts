@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { writeAudit, getClientIp, getUserAgent } from "@/lib/security.server";
 import { maskEmail } from "@/lib/mask";
+import type { Database } from "@/integrations/supabase/types";
 
 type Ctx = { supabase: any; userId: string };
 
@@ -304,7 +305,10 @@ export const setUserRole = createServerFn({ method: "POST" })
         // حاول استرجاع الدور السابق عند الفشل
         if (existing.length) {
           await supabaseAdmin.from("user_roles").insert(
-            existing.map((role) => ({ user_id: data.userId, role })),
+            existing.map((role) => ({
+              user_id: data.userId,
+              role: role as Database["public"]["Enums"]["app_role"],
+            })),
           );
         }
         const hint = /invalid input value for enum|app_role/i.test(insErr.message || "")

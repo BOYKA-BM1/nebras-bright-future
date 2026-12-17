@@ -126,6 +126,7 @@ function AdminTeachers() {
       subject: t.subject,
       stage: (t as any).stage ?? "",
       grade: (t as any).grade ?? "",
+      track: (t as any).track ?? "",
       bio: t.bio ?? "",
       experience_years: String(t.experience_years),
       image_url: t.image_url ?? "",

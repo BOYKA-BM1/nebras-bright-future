@@ -85,7 +85,7 @@ function HomeworkCard({ assignment }: { assignment: Assignment & { courseTitle?:
             <Button type="button" size="sm" className="gap-1.5" disabled={submit.isPending} onClick={() => {
               if (!note.trim()) { toast.error("اكتب إجابتك نصًا"); return; }
               submit.mutate({ assignmentId: assignment.id, note: note.trim(), fileUrl: filePath, autoGrade: true }, {
-                onSuccess: (res: { grade?: { score: number; feedback: string; maxScore: number } }) => {
+                onSuccess: (res: { grade: { score: number; feedback: string; maxScore: number } | null }) => {
                   if (res?.grade) { setLastGrade(res.grade); toast.success(`النتيجة: ${res.grade.score}/${res.grade.maxScore}`); }
                   else toast.success("تم التسليم");
                 },
