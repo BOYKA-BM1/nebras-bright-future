@@ -153,46 +153,61 @@ export type Database = {
       }
       assignments: {
         Row: {
+          answer_key_text: string | null
+          answer_key_url: string | null
           course_id: string
           created_at: string
           created_by: string | null
           description: string | null
           due_at: string | null
+          file_url: string | null
           id: string
+          kind: string
           lesson_id: string | null
           max_score: number
           status: string
           target_student_ids: string[] | null
           title: string
+          unlock_after_lesson: boolean
           updated_at: string
         }
         ComputedFields: never
         Insert: {
-          course_id: string
-          created_at?: string
-          created_by?: string | null
-          description?: string | null
-          due_at?: string | null
-          id?: string
-          lesson_id?: string | null
-          max_score?: number
-          status?: string
-          target_student_ids?: string[] | null
-          title: string
-          updated_at?: string
-        }
-        Update: {
+          answer_key_text?: string | null
+          answer_key_url?: string | null
           course_id?: string
           created_at?: string
           created_by?: string | null
           description?: string | null
           due_at?: string | null
+          file_url?: string | null
           id?: string
+          kind?: string
           lesson_id?: string | null
           max_score?: number
           status?: string
           target_student_ids?: string[] | null
           title?: string
+          unlock_after_lesson?: boolean
+          updated_at?: string
+        }
+        Update: {
+          answer_key_text?: string | null
+          answer_key_url?: string | null
+          course_id?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          due_at?: string | null
+          file_url?: string | null
+          id?: string
+          kind?: string
+          lesson_id?: string | null
+          max_score?: number
+          status?: string
+          target_student_ids?: string[] | null
+          title?: string
+          unlock_after_lesson?: boolean
           updated_at?: string
         }
         Relationships: [
@@ -426,6 +441,62 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      content_protection_events: {
+        Row: {
+          admin_note: string | null
+          confidence: string
+          course_id: string | null
+          created_at: string
+          detection_method: string
+          event_type: string
+          id: string
+          lesson_id: string | null
+          platform: string | null
+          review_status: string
+          session_note: string | null
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          admin_note?: string | null
+          confidence?: string
+          course_id?: string | null
+          created_at?: string
+          detection_method?: string
+          event_type: string
+          id?: string
+          lesson_id?: string | null
+          platform?: string | null
+          review_status?: string
+          session_note?: string | null
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          confidence?: string
+          course_id?: string | null
+          created_at?: string
+          detection_method?: string
+          event_type?: string
+          id?: string
+          lesson_id?: string | null
+          platform?: string | null
+          review_status?: string
+          session_note?: string | null
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "content_protection_events_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       coupons: {
         Row: {
@@ -1325,25 +1396,27 @@ export type Database = {
           receipt_url: string | null
           reviewed_at: string | null
           reviewed_by: string | null
+          section_id: string | null
           sender_reference: string
           status: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
-          amount: number
+          amount?: number
           coupon_id?: string | null
-          course_id: string
+          course_id?: string
           created_at?: string
           id?: string
-          method: string
+          method?: string
           note?: string | null
           receipt_url?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
-          sender_reference: string
+          section_id?: string | null
+          sender_reference?: string
           status?: string
-          user_id: string
+          user_id?: string
         }
         Update: {
           amount?: number
@@ -1356,6 +1429,7 @@ export type Database = {
           receipt_url?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
+          section_id?: string | null
           sender_reference?: string
           status?: string
           user_id?: string
@@ -1806,23 +1880,26 @@ export type Database = {
           course_id: string
           created_at: string
           id: string
+          price: number
           sort_order: number
           title: string
           updated_at: string
         }
         ComputedFields: never
         Insert: {
-          course_id: string
+          course_id?: string
           created_at?: string
           id?: string
+          price?: number
           sort_order?: number
-          title: string
+          title?: string
           updated_at?: string
         }
         Update: {
           course_id?: string
           created_at?: string
           id?: string
+          price?: number
           sort_order?: number
           title?: string
           updated_at?: string
@@ -2290,6 +2367,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_set_user_role: {
+        Args: { _new_role: string; _target: string }
+        Returns: undefined
+      }
       admin_teachers: {
         Args: Record<PropertyKey, never>
         Returns: {
